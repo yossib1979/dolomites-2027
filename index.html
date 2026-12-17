@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דולומיטים עם הבליינים</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16314b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="דולומיטים">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1722);--ink:light-dark(#13202d,#eaf0f5);--mut:light-dark(#566676,#9db0c1);--card:light-dark(#f1f4f6,#14222f);--line:light-dark(#dde3e8,#233445);--deep:#16314b;--glow:#ef6a4c;--lake:#139d97;--e:#139d97;--w:#ef6a4c;--g:#2f6fd6;--v:#8a6bd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,Arial,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Assistant,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding-top:clamp(36px,6vw,80px);padding-bottom:20px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{margin:8px 0 0;font-size:18px;color:#dbe6ef}
+.cd{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-weight:700}
+.stays{display:flex;gap:4px;margin-top:clamp(70px,12vw,150px)}
+.stay{border-radius:10px;padding:10px 10px 8px;color:#fff;text-decoration:none;font-size:14px;line-height:1.25;min-height:84px}
+.stay b{display:block;font-family:Rubik,sans-serif;font-size:16px}
+.stay span{opacity:.9}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;padding-inline:max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px 12px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;min-height:48px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--glow)}
+@media(max-width:600px){.stay{min-height:70px;padding:8px 6px;font-size:12px}.stay b{font-size:13px}}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16314b"/><stop offset="1" stop-color="#7d5a7a"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58a6a"/><stop offset="1" stop-color="#9b4e5b"/></linearGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb8b0"/><stop offset="1" stop-color="#0d6a72"/></linearGradient>
+</defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<path d="M0 300 L90 250 L160 270 L250 215 L330 255 L420 230 L520 262 L640 220 L760 258 L880 226 L990 250 L1100 222 L1200 246 V420 H0Z" fill="#8a6a86" opacity=".55"/>
+<path d="M120 330 L190 160 L215 175 L240 120 L262 150 L285 95 L305 135 L330 110 L360 200 L400 330Z" fill="url(#rock)"/>
+<path d="M285 95 L305 135 L330 110 L360 200 L400 330 L330 330 L310 190Z" fill="#6e3a4e" opacity=".45"/>
+<path d="M700 330 L760 190 L790 205 L815 150 L840 70 L862 120 L880 100 L905 165 L940 140 L990 230 L1040 330Z" fill="url(#rock)"/>
+<path d="M840 70 L862 120 L880 100 L905 165 L940 140 L990 230 L1040 330 L920 330 L870 160Z" fill="#6e3a4e" opacity=".45"/>
+<path d="M1010 330 L1060 230 L1090 245 L1120 190 L1150 215 L1200 180 V330Z" fill="#c76a6a" opacity=".85"/>
+<path d="M0 330 C200 300 420 345 600 318 C800 290 1000 340 1200 312 V420 H0Z" fill="#1d3d39"/>
+<ellipse cx="560" cy="372" rx="260" ry="22" fill="url(#lk)"/>
+<path d="M0 380 C250 360 450 400 700 382 C900 368 1050 398 1200 380 V420 H0Z" fill="#132a28"/>
+<g fill="#0f2422"><path d="M80 380 l14 -46 l14 46z"/><path d="M110 384 l10 -34 l10 34z"/><path d="M1060 378 l15 -50 l15 50z"/><path d="M1095 382 l10 -36 l10 36z"/><path d="M940 386 l9 -30 l9 30z"/></g>
+</svg>
+<div class="wrap band in">
+<h1>דולומיטים עם הבליינים</h1>
+<p>3 משפחות · 8 ילדים בני 8–17 · 15–29 באוגוסט 2027 · ונציה ← דולומיטים מזרח ← מערב ← גארדה ← מילאנו</p>
+<span class="cd" id="cd"></span>
+<div class="stays" id="stays"></div>
+</div>
+</header>
+<nav class="tabs" aria-label="ניווט"><div class="wrap scroll">
+<a href="#overview">סקירה</a><a href="#days">יום אחר יום</a><a href="#places">כל המקומות</a><a href="#rain">ימי גשם</a><a href="#cars">רכבים</a><a href="#prep">לפני שטסים</a>
+</div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px}
+.card h3{font-size:19px;margin-bottom:6px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.fl .t{font-family:Rubik,sans-serif;font-size:28px;font-weight:700}
+.fl .ar{flex:1;height:2px;background:var(--line);position:relative}
+.fl .ar::after{content:"";position:absolute;left:-2px;top:-5px;border:6px solid transparent;border-right:9px solid var(--mut)}
+.alert{background:var(--glow);color:#fff;border-radius:14px;padding:16px 18px}
+.alert h3{color:#fff}
+.hotel{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.hotel:last-child{border:0}
+.hotel .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px Rubik,sans-serif}
+.hotel small{display:block;color:var(--mut);font-size:14px}
+@media(max-width:600px){.hotel{grid-template-columns:44px minmax(0,1fr)}.hotel .n{width:40px;height:40px;font-size:17px}.hotel .btn{grid-column:2;justify-self:start}}
+</style>
+<main>
+<section class="view band" id="v-overview"><div class="wrap">
+<h2>הטיסות והמלונות</h2>
+<p class="mut">כל שלוש המשפחות טסות באותן טיסות. הפרטים נלקחו מאישורי אל על במייל של יוסי.</p>
+<div class="grid">
+<div class="card"><h3>הלוך · יום א׳ 15.8.2027</h3>
+<div class="fl"><div><div class="t">18:00</div>תל אביב · טרמינל 3</div><div class="ar"></div><div style="text-align:left"><div class="t">20:50</div>ונציה מרקו פולו</div></div>
+<div class="mut">אל על LY289 · 3:50 שעות · Economy Lite</div></div>
+<div class="card"><h3>חזור · יום א׳ 29.8.2027</h3>
+<div class="fl"><div><div class="t">11:55</div>מילאנו מלפנסה · T1</div><div class="ar"></div><div style="text-align:left"><div class="t">16:40</div>תל אביב · טרמינל 3</div></div>
+<div class="mut">אל על LY382 · 3:45 שעות · Economy Lite</div></div>
+<div class="alert"><h3>חשוב: כרטיסי Lite בלי מזוודה לבטן</h3>
+בהזמנה של משפחת ברדה כתוב 0PC לכל נוסע, כלומר רק טרולי עד 8 ק״ג ותיק אישי. כדאי שכל משפחה תבדוק גם בהזמנה שלה. ל-15 ימים כדאי להוסיף מזוודות מראש באתר אל על, שם זה זול יותר מאשר בשדה.</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>5 המלונות לפי הסדר</h3><div id="hotels"></div></div>
+</div></section>
+
+<style>
+.jump{display:flex;gap:6px;padding:10px 0 4px}
+.jump a{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;padding:4px 8px;line-height:1.1;text-align:center}
+.day{margin-top:26px;border-top:4px solid var(--c);padding-top:14px}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.dh h3{font-size:24px}
+.dh .dt{font:700 15px Rubik,sans-serif;color:var(--c)}
+.drv{margin:6px 0 0;color:var(--mut);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.opt{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.opt h4{margin:0;font:700 18px Rubik,sans-serif}
+.opt h4 i{font-style:normal;color:var(--c);margin-inline-end:6px}
+.opt p{margin:0}
+.stops{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.stops a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:600}
+.stops a.mine{border-style:dashed}
+.opt .btn{align-self:flex-start;margin-top:auto;border-color:var(--c)}
+.note{font-size:15px;color:var(--mut)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:14px 0 10px}
+.how div{background:var(--card);padding:10px 12px;font-size:15px}
+.how div:first-child{border-radius:0 12px 12px 0}.how div:last-child{border-radius:12px 0 0 12px}
+.how b{display:block;font-family:Rubik,sans-serif;color:var(--glow)}
+.cost{display:inline-block;min-width:30px;text-align:center;padding:1px 7px;border-radius:6px;font:700 13px Assistant,sans-serif;background:var(--card);border:1px solid var(--line)}
+.c0{color:var(--lake)}.c3{background:var(--glow);color:#fff;border-color:var(--glow)}
+.legend{font-size:14px;color:var(--mut)}
+.stops a .cost{margin-inline-start:6px;padding:0 5px;font-size:12px;min-width:0}
+.warn{font-size:15px;background:light-dark(#fff1ec,#3a1f19);border-radius:10px;padding:8px 12px}
+@media(max-width:600px){.how{grid-template-columns:1fr}.how div,.how div:first-child,.how div:last-child{border-radius:10px}}
+</style>
+<section class="view band" id="v-days"><div class="wrap">
+<h2>יום אחר יום: שתי אופציות לכל יום</h2>
+<div class="how"><div><b>בוקר</b>נוף מפורסם, מוקדם לפני העומס והסופות</div><div><b>צהריים</b>אטרקציה פעילה לילדים מהמפה שלכם</div><div><b>סוף היום</b>טרמה או בריכות, כשיש בסביבה</div></div>
+<p class="mut">בכל יום יש אופציה A ואופציה B באותו אזור. כל תחנה היא קישור למקום במפות גוגל, וכפתור "מסלול" פותח ניווט מהמלון דרך כל התחנות. תחנה במסגרת מקווקוות היא הצעה שלי ולא נמצאת ברשימה שלכם. זמני הנסיעה משוערים.</p>
+<p class="legend"><span class="cost c0">חינם</span> <span class="cost c1">€</span> עד 15€ לאדם · <span class="cost c2">€€</span> 15–35€ · <span class="cost c3">€€€</span> מעל 35€ · מחירים לפי קיץ 2026 ולמבוגר. לילדים ולנוער בדרך כלל יש הנחה.</p>
+<div class="jump scroll" id="jump"></div>
+<div id="dayList"></div>
+</div></section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.flt button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Assistant,sans-serif;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flt input{min-height:44px;font-size:16px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 200px}
+.pl{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--c)}
+.pl h3{font-size:18px}
+.pl .tags{display:flex;gap:6px;flex-wrap:wrap}
+.pl a.btn{align-self:flex-start;margin-top:auto}
+</style>
+<section class="view band" id="v-places"><div class="wrap">
+<h2>כל המקומות</h2>
+<p class="mut">40 המקומות מהרשימה המשותפת "הדלומיטים עם הבליינים" במפות גוגל, ועוד הצעות שלי שמשמשות במסלולים.</p>
+<div class="flt" id="flt">
+<button data-r="all" aria-pressed="true">הכול</button><button data-r="e">מזרח</button><button data-r="w">מערב</button><button data-r="g">גארדה</button><button data-r="v">ונציה ומילאנו</button><button data-rain="1" aria-pressed="false">רק לגשם</button><button data-kids="1" aria-pressed="false">אקשן לילדים</button><button data-free="1" aria-pressed="false">חינם / זול</button>
+<input id="q" type="search" placeholder="חיפוש: אגם, רכבל, אומגה…" aria-label="חיפוש מקום">
+</div>
+<p class="mut" id="cnt"></p>
+<div class="grid" id="plist"></div>
+</div></section>
+
+<section class="view band" id="v-rain"><div class="wrap">
+<h2>ימי גשם: מה עושים בכל אזור</h2>
+<p class="mut">באוגוסט בדולומיטים נפוצות סופות רעמים אחר הצהריים. כדאי לצאת מוקדם לפסגות ולרדת עד 14:00–15:00. ביום גשום ממש, במקום התוכנית אפשר לבחור מכאן.</p>
+<div class="grid" id="rainList"></div>
+</div></section>
+
+<style>
+.chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.chk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--glow)}
+.chk b{display:block}
+.chk span{color:var(--mut);font-size:15px}
+.chk a{font-weight:700}
+.ask{background:var(--deep);color:#fff;border-radius:14px;padding:18px}
+.ask h3{margin-bottom:8px}
+.ask ul{margin:0;padding-inline-start:20px}
+</style>
+<style>
+.status{display:inline-block;background:var(--glow);color:#fff;font:700 15px Rubik,sans-serif;padding:6px 14px;border-radius:999px;margin:6px 0 14px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px}
+.tbl th,.tbl td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mut)}
+.tbd{color:var(--mut);font-style:italic}
+</style>
+<section class="view band" id="v-cars"><div class="wrap">
+<h2>רכבים</h2>
+<span class="status">עוד לא הוזמנו רכבים · יעודכן בהמשך</span>
+<div class="grid" style="margin-top:0">
+<div class="card"><h3>מה צריך</h3>
+<p style="margin:0">איסוף בנמל התעופה בוונציה (VCE) והחזרה בנמל התעופה מלפנסה, טרמינל 1 (MXP). זו השכרה בכיוון אחד בתוך איטליה, ולכן לרוב יש דמי one-way.</p>
+<ul style="margin:10px 0 0;padding-inline-start:18px">
+<li><b>איסוף:</b> יום א׳ 15.8 אחרי 21:00 (נחיתה 20:50), או ב-16.8 בבוקר. יש לבדוק עד מתי הדלפק פתוח, וזה גם ערב פרגוסטו.</li>
+<li><b>החזרה:</b> יום א׳ 29.8 עד 8:30 בערך, לפני הטיסה של 11:55.</li>
+<li><b>כמה רכבים:</b> 3 רכבים, אחד לכל משפחה, נותנים הכי הרבה גמישות לפצל ימים. חלופה: 2 ואנים של 9 מקומות.</li>
+<li><b>מקום למזוודות:</b> ל-15 ימים כדאי סטיישן או ואן.</li>
+</ul></div>
+<div class="card"><h3>חשוב לדעת על נהיגה באיטליה</h3>
+<ul style="margin:0;padding-inline-start:18px">
+<li><b>מושבי בוסטר:</b> באיטליה ילדים מתחת לגובה 150 ס״מ חייבים לשבת במושב בטיחות. חלק מהילדים בני 8–11 כנראה יצטרכו בוסטר, אז כדאי להזמין עם הרכב או להביא מהבית.</li>
+<li><b>ZTL:</b> במרכזי ערים כמו מילאנו, ורונה וסירמיונה אסור להיכנס ברכב בלי היתר, והדוחות מגיעים בדואר. עדיף לחנות בחניון מחוץ למרכז.</li>
+<li><b>אגרות:</b> בכבישי האוטוסטרדה משלמים בכרטיס אשראי בעמדות היציאה.</li>
+<li><b>מספרי רכב:</b> ההזמנה לכביש האגרה לטרה צ׳ימה נעשית לפי מספר רכב. אחרי האיסוף מעדכנים אותו לפי הכללים של האתר.</li>
+</ul></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>פרטי הרכבים</h3>
+<div class="scroll"><table class="tbl stack"><thead><tr><th>משפחה</th><th>חברה ורכב</th><th>מספר הזמנה</th><th>איסוף</th><th>החזרה</th></tr></thead><tbody>
+<tr><td>ברדה</td><td class="tbd">יעודכן</td><td class="tbd">יעודכן</td><td>VCE · 15–16.8</td><td>MXP · 29.8</td></tr>
+<tr><td>משפחה 2</td><td class="tbd">יעודכן</td><td class="tbd">יעודכן</td><td>VCE · 15–16.8</td><td>MXP · 29.8</td></tr>
+<tr><td>משפחה 3</td><td class="tbd">יעודכן</td><td class="tbd">יעודכן</td><td>VCE · 15–16.8</td><td>MXP · 29.8</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section class="view band" id="v-prep"><div class="wrap">
+<h2>לפני שטסים: מה להזמין מראש</h2>
+<p class="mut">הסימונים נשמרים רק במכשיר שלך.</p>
+<ul class="chk" id="chk"></ul>
+<div class="ask" style="margin-top:22px"><h3>מה עוד חסר באפליקציה</h3><ul>
+<li>שמות שתי המשפחות האחרות, לטאב הרכבים</li>
+<li>פרטי הרכבים אחרי ההזמנה</li>
+<li>אישורי ההזמנה של המלונות: שעות צ׳ק-אין וחניה</li>
+</ul></div>
+<p class="note" style="margin-top:14px">מחירים, ימי פעילות וחוקי גישה נכונים לקיץ 2026, וצריך לבדוק אותם שוב באביב 2027. חירום באיטליה: 112.</p>
+</div></section>
+</main>
+
+<script>
+{
+const P={
+venicegreen:{n:'Venicegreen Agriresort',h:'מלון 1 – לילה ליד שדה התעופה בוונציה (15–16.8)',r:'v',t:'מלון',ll:'45.5000783,12.3197839',cid:'8024775399811542265'},
+hochbrunn:{n:'Apartments Hochbrunn',h:'מלון 2 – מזרח הדולומיטים, עמק אנטהולץ (16–20.8)',r:'e',t:'מלון',ll:'46.8783616,12.13387',cid:'1403549814255807124'},
+brunnen:{n:'Hotel am Brunnen',h:'מלון 3 – מערב, נאץ-שאבס ליד בריקסן (20–24.8). זה גם הפין "מלון שסגרנו"',r:'w',t:'מלון',ll:'46.7703693,11.6655553',cid:'6850098175039460406'},
+aurora:{n:'Aurora Aparthotel',h:'מלון 4 – פסקיירה דל גארדה (24–28.8)',r:'g',t:'מלון',ll:'45.4334379,10.6988929',cid:'9306242240558669239'},
+hie:{n:'Holiday Inn Express Malpensa',h:'מלון 5 – ליד שדה מלפנסה (28–29.8)',r:'v',t:'מלון',ll:'45.64014,8.71246',cid:'11624087098215173478'},
+pergolette:{n:'Le Pergolette',h:'סומן כ"אופציה למלון" (ואל די נון). לא משמש בתוכנית הנוכחית',r:'w',t:'מלון',ll:'46.335631,11.0475559',cid:'8519932526281919451'},
+antholzsee:{n:'Antholzer See (Lago di Anterselva)',h:'אגם בקצה העמק, 5 דקות מהמלון. הקפה קלה של כשעה',r:'e',t:'אגם',q:'Lago di Anterselva',m:1,c:0},
+braies:{n:'Pragser Wildsee (Lago di Braies)',h:'האגם הטורקיז, עם סירות משוטים והקפה קלה של 1–1.5 שעות. בקיץ, בין 9:00 ל-16:00, נכנסים ברכב רק עם הזמנת חניה (25€ לרכב ב-2026). אפשר גם להגיע לפני 9:00',r:'e',t:'אגם',ll:'46.694333,12.0854273',cid:'13631750595598598901',c:1,cp:'חניה 25€ לרכב'},
+toblach:{n:'Toblacher See (Lago di Dobbiaco)',h:'השכרת סירות וטיילת קלה סביב האגם',r:'e',t:'אגם',ll:'46.7029806,12.2192621',cid:'13982836827347258521',c:0},
+landro:{n:'Lago di Landro (Dürrensee)',h:'עצירת צילום ליד הכביש עם נוף לטרה צ׳ימה',r:'e',t:'אגם',q:'Lago di Landro',m:1,c:0},
+misurina:{n:'Lago di Misurina',h:'אגם על הדרך לטרה צ׳ימה. עצירה קלה עם גלידה',r:'e',t:'אגם',q:'Lago di Misurina',m:1,c:0},
+trecime:{n:'Tre Cime – Rifugio Auronzo',h:'שלושת הצוקים. מסלול ההקפה כ-10 ק״מ, 3.5–4 שעות, יחסית מישורי ומתאים לילדים מגיל 8. כביש אגרה עם הזמנה מראש',r:'e',t:'טיול',q:'Rifugio Auronzo',m:1,c:1,cp:'40€ לרכב'},
+sorapis:{n:'Lake Sorapis',h:'אגם תכלת נסתר. 4–5 שעות הלוך-חזור מ-Passo Tre Croci, עם קטעים חשופים ומעקות כבל. רק למשפחות שאוהבות ללכת',r:'e',t:'טיול',ll:'46.5205589,12.2235133',cid:'18332219749967377980',c:0},
+cortina:{n:"Cortina d'Ampezzo",h:'עיירת הסקי המפורסמת. טיילת Corso Italia, קפה וקניות',r:'e',t:'עיירה',ll:'46.5378431,12.1358821',cid:'15941669847378879531',c:0},
+funbob:{n:'Fun Bob – San Candido',h:'מגלשת הרים על מסילה',r:'e',t:'אקסטרים',ll:'46.7299838,12.2778599',cid:'15557281524538000659',c:1,k:1},
+kronaction:{n:'Kronaction',h:'פארק חבלים ואומגות גדול על אגם רחצה ב-Issengo. כניסה רק בהזמנה מראש, ונסגר בגשם',r:'e',t:'אקסטרים',ll:'46.8122111,11.853494',cid:'6796826367761485343',c:2,cp:'כ-32€',k:1},
+flyline:{n:'Fly-Line Wasserfall',h:'אומגה מעל מפלי ריינבך ב-Sand in Taufers',r:'e',t:'אקסטרים',ll:'46.9141643,11.970191',cid:'16331644087575963430',c:2,k:1},
+taufers:{n:'Burg Taufers (Castel Taufers)',h:'טירה מימי הביניים עם סיורים מודרכים. מתאימה גם ליום גשום',r:'e',t:'תרבות',q:'Burg Taufers',m:1,rain:1,c:1},
+kronplatz:{n:'Kronplatz + MMM Corones + Lumen',h:'רכבל לפסגה עם נוף 360°, ושני מוזיאונים מקורים בפסגה: הרים ומוזיאון הצילום',r:'e',t:'רכבל',q:'Kronplatz Seilbahn Reischach',m:1,rain:1,c:3},
+brunico:{n:'Bruneck / Brunico',h:'עיירה עם רחוב ראשי חמוד, טירה ומוזיאון MMM Ripa',r:'e',t:'עיירה',q:'Brunico centro',m:1,rain:1,c:0},
+cron4:{n:'Cron4 – Reischach',h:'מתחם בריכות מקורות ליד ברוניקו',r:'e',t:'בריכות',q:'Cron4 Reischach',m:1,rain:1,c:2,k:1},
+acquafun:{n:'Acquafun – San Candido',h:'בריכות מקורות עם מגלשות, באותה עיירה של Fun Bob',r:'e',t:'בריכות',q:'Acquafun Innichen',m:1,rain:1,c:2,k:1},
+plose:{n:'Mountaincarts Plose',h:'רכבל לפלוזה ו-9 ק״מ ירידה בקארטים הרריים ללא מנוע. הכרטיס לרכבל כולל גם את ה-Plose Looping. בקיץ 2026 הקארטים פעלו רק בימים א׳, ב׳, ג׳ ו-ה׳',r:'w',t:'אקסטרים',ll:'46.6857411,11.7099467',cid:'9273630758384917887',c:2,k:1},
+maddalena:{n:'Santa Maddalena – Val di Funes',h:'נקודת הצילום המפורסמת: כנסייה מול צוקי האודלה',r:'w',t:'נוף',ll:'46.6447026,11.7194329',cid:'10486790659491712365',c:0},
+zannes:{n:'Malga Zannes → Geisleralm',h:'מסלול קל לבקתת Geisleralm, כשעה לכל כיוון, עם נוף ישר לאודלה',r:'w',t:'טיול',q:'Malga Zannes',m:1,c:0},
+ortisei:{n:'Ortisei (Urtijëi)',h:'העיירה המרכזית של ואל גרדנה: רחוב הולכי רגל, גלידה ונקודת היציאה לרכבלים',r:'w',t:'עיירה',ll:'46.5753618,11.6702281',cid:'4240198088470732859',c:0},
+seceda:{n:'Seceda',h:'רכבל דו-שלבי מאורטיזיי לרכס המפורסם. ב-2026 הכרטיס היה עם חלון זמן של 30 דקות. הכי יקר בטיול, ולכן אפשר לבחור במקומו את אלפה די סיוסי',r:'w',t:'רכבל',ll:'46.5980566,11.7241679',cid:'18090335231122887503',c:3,cp:'74€ הלוך-חזור'},
+colflam:{n:'Col de Flam – פארק חבלים',h:'פארק חבלים ואומגה בלב אורטיזיי',r:'w',t:'אקסטרים',ll:'46.5770631,11.6776725',cid:'17875440144246793183',c:2,k:1},
+siusi:{n:'Alpe di Siusi (Seiser Alm)',h:'רמת האחו הגבוהה באירופה. רכבל מאורטיזיי ומסלולים קלים מאוד',r:'w',t:'רכבל',q:'Seilbahn Seiser Alm Ortisei',m:1,c:3,cp:'41€ הלוך-חזור'},
+karersee:{n:'Karersee (Lago di Carezza)',h:'אגם צבעוני מול רכס הלטמר. טיילת קצרה של כחצי שעה',r:'w',t:'אגם',ll:'46.4092273,11.5750645',cid:'15795017786885911650',c:0},
+avisio:{n:'Avisio Rafting',h:'רפטינג בוואל די פיימה (Tesero). צריך להזמין מראש, וגיל המינימום תלוי במסלול',r:'w',t:'אקסטרים',ll:'46.2834522,11.5171062',cid:'6680400998316074224',c:3,k:1},
+gardone:{n:'Alpine Coaster Gardoné',h:'מגלשת הרים ב-Predazzo',r:'w',t:'אקסטרים',ll:'46.3270981,11.602567',cid:'17217972655890217327',c:1,k:1},
+marmolada:{n:'Marmolada Glacier',h:'"מלכת הדולומיטים": רכבל מ-Malga Ciapela עד 3,265 מ׳, עם מוזיאון מלחמת העולם הראשונה בתחנת הביניים. קר למעלה גם באוגוסט',r:'w',t:'רכבל',ll:'46.4384419,11.8639278',cid:'6278568366192399916',c:3,cp:'40€ · נוער 22€'},
+qc:{n:'QC Terme Dolomiti',h:'ספא ובריכות חמות ב-Pozza di Fassa',r:'w',t:'בריכות',ll:'46.4249261,11.6875042',cid:'1577270501505617571',rain:1,c:3},
+dolaondes:{n:'Dòlaondes – Canazei',h:'פארק בריכות מקורות ומחוממות',r:'w',t:'בריכות',ll:'46.4750177,11.7705543',cid:'15503676676154631886',rain:1,c:2,k:1},
+merano:{n:'Terme Merano',h:'מרחצאות גדולים במראנו, ולידם העיר העתיקה',r:'w',t:'בריכות',ll:'46.669463,11.1598389',cid:'1997623672065845809',rain:1,c:2},
+portici:{n:'Via dei Portici – Bolzano',h:'רחוב הקניות המקורה של בולצאנו',r:'w',t:'קניות',ll:'46.4996358,11.3545063',cid:'13576999249060444004',rain:1,c:0},
+otzi:{n:'מוזיאון אצי – בולצאנו',h:'איש הקרח בן 5,300 השנים. מעולה לילדים וליום גשום. בקיץ יש תורים, כדאי להזמין',r:'w',t:'תרבות',q:'South Tyrol Museum of Archaeology Bolzano',m:1,rain:1,c:1},
+novacella:{n:'Abbazia di Novacella',h:'מנזר מרהיב 10 דקות מהמלון: כנסייה, ספרייה ויקב',r:'w',t:'תרבות',q:'Abbazia di Novacella',m:1,rain:1,c:1},
+brixen:{n:'Brixen / Bressanone',h:'עיר עתיקה 15 דקות מהמלון. טובה לערב עם גלידה ומסעדות',r:'w',t:'עיירה',q:'Bressanone centro storico',m:1,c:0},
+acquarena:{n:'Acquarena – Brixen',h:'בריכות מקורות בבריקסן, האופציה לגשם הכי קרובה למלון',r:'w',t:'בריכות',q:'Acquarena Brixen',m:1,rain:1,c:2,k:1},
+gardaland:{n:'Gardaland',h:'פארק השעשועים הגדול באיטליה, 10 דקות מהמלון. אונליין זול יותר, ובאוגוסט שווה לשקול כרטיס דילוג על תורים',r:'g',t:'פארק',ll:'45.4562903,10.7133011',cid:'13785984348042694893',c:3,cp:'מ-44.50€ אונליין',k:1},
+caneva:{n:'Caneva Aquapark',h:'פארק מים בלאציזה',r:'g',t:'פארק',ll:'45.4778664,10.7273774',cid:'5022551287378227928',c:2,cp:'מ-28€',k:1},
+movieland:{n:'Movieland Studios',h:'פארק שעשועים בנושא סרטים, צמוד לקנבה',r:'g',t:'פארק',ll:'45.476471,10.725684',cid:'3264137806266177278',c:2,cp:'מ-29€',k:1},
+medieval:{n:'Medieval Times – מופע וארוחה',h:'מופע אבירים עם ארוחת ערב, צמוד לקנבה. צריך להזמין מקום מראש',r:'g',t:'מופע',ll:'45.478231,10.727552',cid:'15233139917938257793',rain:1,c:3,k:1},
+quercia:{n:'Spiaggia La Quercia – Lazise',h:'חוף רחצה',r:'g',t:'חוף',ll:'45.4939313,10.7306918',cid:'3970592576791197717',c:0},
+cola:{n:'Spiaggia Cola – Limone',h:'חוף רחצה בלימונה, בצפון האגם',r:'g',t:'חוף',ll:'45.8100052,10.7936681',cid:'13621221391962321538',c:0},
+baldo:{n:'Monte Baldo – רכבל ממלצ׳זינה',h:'רכבל עם תא מסתובב עד 1,760 מ׳ ונוף על כל האגם. ילדים עד גובה 1.20 מ׳ נוסעים בחינם',r:'g',t:'רכבל',ll:'45.726389,10.843889',cid:'10060005624943578457',c:2,cp:'28€ אונליין · ילדים 16€'},
+ferry:{n:'מעבורת מלצ׳זינה–לימונה',h:'שיט קצר בין שתי גדות האגם',r:'g',t:'שיט',q:'Malcesine imbarcadero',m:1,c:1},
+busatte:{n:'Busatte Adventure Park',h:'פארק חבלים בטורבולה',r:'g',t:'אקסטרים',ll:'45.8640323,10.880642',cid:'10877509871878232792',c:2,k:1},
+elias:{n:'Elias Adventure Park',h:'פארק חבלים ב-Dro',r:'g',t:'אקסטרים',ll:'45.9901702,10.9260986',cid:'17312834152507415856',c:2,k:1},
+jungle:{n:'Jungle Adventure Park',h:'פארק חבלים ב-San Zeno di Montagna, מעל האגם',r:'g',t:'אקסטרים',ll:'45.6265554,10.7361049',cid:'16011343129384794954',c:2,k:1},
+riva:{n:'Riva del Garda',h:'עיר בצפון האגם עם טיילת ונמל',r:'g',t:'עיירה',q:'Riva del Garda',m:1,c:0},
+termale:{n:'Parco Termale del Garda (Villa dei Cedri)',h:'אגם תרמי חם בתוך פארק. מעולה לסוף יום',r:'g',t:'בריכות',ll:'45.4724815,10.7490181',cid:'2750725613536631994',rain:1,c:2,cp:'מ-27€'},
+aquardens:{n:'Aquardens',h:'מתחם בריכות תרמיות גדול, מקורות ופתוחות. בקיץ 2026 היה כרטיס מוזל מ-15:00, ובימי שלישי הכניסה למבוגרים בלבד',r:'g',t:'בריכות',ll:'45.5059987,10.826955',cid:'5085860928070541343',rain:1,c:3,cp:'יום 39€ · מ-15:00 37€',k:1},
+sirmione:{n:'Sirmione',h:'עיירה על לשון יבשה עם טירת סקליג׳רי, 15 דקות מהמלון',r:'g',t:'עיירה',q:'Sirmione',m:1,c:0},
+lazise:{n:'Lazise – העיר העתיקה',h:'עיירת חומות עם טיילת על האגם',r:'g',t:'עיירה',q:'Lazise centro storico',m:1,c:0},
+verona:{n:'Verona',h:'הארנה, מרפסת יוליה ופיאצה דלה ארבה. 30 דקות מהמלון',r:'g',t:'עיירה',q:'Arena di Verona',m:1,rain:1,c:0},
+lakegarda:{n:'Lake Garda',h:'אגם גארדה',r:'g',t:'אגם',ll:'45.6049385,10.6351414',cid:'10510540046222138296',c:0},
+duomo:{n:'Duomo di Milano',h:'הקתדרלה והגלריה, כ-50 דקות מהמלון בשדה',r:'v',t:'עיירה',q:'Duomo di Milano',m:1,rain:1,c:1},
+vce:{n:'נמל התעופה ונציה',h:'Marco Polo',r:'v',t:'שדה',q:'Venice Marco Polo Airport',m:1},
+mxp:{n:'נמל התעופה מלפנסה T1',h:'החזרת רכב לפני הטיסה',r:'v',t:'שדה',q:'Malpensa Terminal 1',m:1}
+};
+const R={e:['מזרח','var(--e)'],w:['מערב','var(--w)'],g:['גארדה','var(--g)'],v:['ונציה ומילאנו','var(--v)']};
+const CL=['חינם','€','€€','€€€'];
+const D=[
+{d:'15.8',w:'א׳',r:'v',t:'נחיתה בוונציה',dr:'נחיתה ב-20:50, ואז כ-10 דקות למלון',o:[
+{t:'לישון ליד השדה',p:'איסוף מזוודות, ואם דלפק ההשכרה עוד פתוח, איסוף הרכבים. 15.8 הוא פרגוסטו, חג לאומי באיטליה, אז צפוי עומס.',s:['vce','venicegreen']}]},
+{d:'16.8',w:'ב׳',r:'e',t:'ונציה ← מזרח הדולומיטים',dr:'כ-3–3.5 שעות נהיגה, דרך Cortina ו-Dobbiaco',o:[
+{t:'דרך קורטינה',p:'הפסקת צהריים בקורטינה, עצירת צילום באגם לנדרו מול טרה צ׳ימה, ושיט בסירות באגם דוביאקו בדרך למלון.',s:['venicegreen','cortina','landro','toblach','hochbrunn']},
+{t:'מגלשה ואגמים',p:'לדלג על קורטינה: מגלשת ההרים Fun Bob, אגם דוביאקו, ואחר הצהריים הקפה של אגם אנטהולץ ליד המלון.',s:['venicegreen','funbob','toblach','antholzsee','hochbrunn']}]},
+{d:'17.8',w:'ג׳',r:'e',t:'בראייס ואקשן',dr:'40 דקות לבראייס',o:[
+{t:'בראייס + מגלשה + בריכות',p:'להגיע לבראייס לפני 9:00 לסירות ולהקפה. אחר כך מגלשת Fun Bob ב-San Candido, ובאותה עיירה בריכות Acquafun עד הערב.',s:['hochbrunn','braies','funbob','acquafun','hochbrunn']},
+{t:'אומגות + בריכות',p:'הקפת אגם אנטהולץ בבוקר, פארק החבלים והאומגות Kronaction בצהריים (להזמין מראש), ואחר הצהריים בריכות Cron4.',s:['hochbrunn','antholzsee','kronaction','cron4','hochbrunn']}]},
+{d:'18.8',w:'ד׳',r:'e',t:'היום הגדול: טרה צ׳ימה',dr:'כ-1:10 שעות לכל כיוון',o:[
+{t:'הקפת טרה צ׳ימה',p:'כביש האגרה עד Rifugio Auronzo (חובה להזמין), הקפה של 3.5–4 שעות, ובחזרה אגם מיסורינה. כדאי לצאת עד 7:30. זה יום הנוף שכדאי לא לוותר עליו.',s:['hochbrunn','misurina','trecime','hochbrunn']},
+{t:'סורפיס + קורטינה',p:'למשפחות שאוהבות ללכת: אגם סורפיס מ-Passo Tre Croci, 4–5 שעות, ואחר כך גלידה בקורטינה. בחינם, אבל מאתגר.',s:['hochbrunn','sorapis','cortina','hochbrunn']}]},
+{d:'19.8',w:'ה׳',r:'e',t:'מפלים או פסגה',dr:'45 דקות',o:[
+{t:'אומגה מעל מפלים',p:'אומגת Fly-Line מעל מפלי ריינבך, הליכה קצרה למפלים, ואחר הצהריים טירת טאופרס.',s:['hochbrunn','flyline','taufers','hochbrunn']},
+{t:'קרונפלאץ + בריכות',p:'רכבל לפסגת קרונפלאץ עם המוזיאונים (מתאים גם כשמטפטף), טיילת בברוניקו, ואחר הצהריים בריכות Cron4.',s:['hochbrunn','kronplatz','brunico','cron4','hochbrunn']}]},
+{d:'20.8',w:'ו׳',r:'w',t:'מעבר: מזרח ← מערב',dr:'כשעה נהיגה ישירה',o:[
+{t:'אומגות בדרך',p:'Kronaction נמצא בדיוק על הדרך (אם עוד לא הייתם, להזמין מראש), אחר כך צ׳ק-אין וערב בעיר העתיקה של בריקסן.',s:['hochbrunn','kronaction','brunnen','brixen']},
+{t:'מנזר ושקיעה בפונס',p:'מנזר נובאצ׳לה, צ׳ק-אין, ואחר הצהריים סנטה מדלנה באור השקיעה. הקארטים בפלוזה לא פעלו בימי שישי ב-2026, אז הם ביום א׳.',s:['hochbrunn','novacella','brunnen','maddalena','brunnen']}]},
+{d:'21.8',w:'שבת',r:'w',t:'ואל גרדנה',dr:'40 דקות לאורטיזיי',o:[
+{t:'סצ׳דה + חבלים',p:'רכבל לסצ׳דה מוקדם, בחלון הזמן שהזמנתם, וצהריים באורטיזיי. אחר הצהריים פארק החבלים Col de Flam במרכז העיירה.',s:['brunnen','seceda','ortisei','colflam','brunnen']},
+{t:'סיוסי + חבלים (זול יותר)',p:'רכבל לאלפה די סיוסי, אחו ענק עם מסלולים קלים ובקתות. הוא זול בכ-30€ לאדם מסצ׳דה. אחר הצהריים Col de Flam.',s:['brunnen','siusi','ortisei','colflam','brunnen']}]},
+{d:'22.8',w:'א׳',r:'w',t:'פונס ופלוזה',dr:'35 דקות לפונס, 20 לפלוזה',o:[
+{t:'סנטה מדלנה + קארטים',p:'צילום בסנטה מדלנה בבוקר, ואחר הצהריים רכבל לפלוזה עם הלופינג ו-9 ק״מ ירידה בקארטים. ביום ראשון הקארטים פעלו ב-2026.',s:['brunnen','maddalena','plose','brunnen']},
+{t:'הליכה + בריכות',p:'מ-Malga Zannes הליכה קלה לבקתת Geisleralm לצהריים מול האודלה, ואחר הצהריים בריכות Acquarena בבריקסן.',s:['brunnen','zannes','acquarena','brunnen']}]},
+{d:'23.8',w:'ב׳',r:'w',t:'פאסה ופיימה',dr:'כ-1:15–1:45 שעות לכל כיוון',o:[
+{t:'רפטינג + מגלשה + טרמה',p:'רפטינג על נהר אביזיו בבוקר (להזמין מראש), מגלשת ההרים Gardoné ב-Predazzo, ובסוף היום QC Terme ב-Pozza, 30 דקות משם.',s:['brunnen','avisio','gardone','qc','brunnen']},
+{t:'קרחון + בריכות',p:'רכבל לקרחון מרמולדה (לקחת בגדים חמים!), ואחר הצהריים בריכות Dòlaondes בקנאזיי. ובחזרה, אגם קרצה.',s:['brunnen','marmolada','dolaondes','karersee','brunnen']}]},
+{d:'24.8',w:'ג׳',r:'g',t:'מעבר: דולומיטים ← גארדה',dr:'כ-2.5 שעות, כביש A22',o:[
+{t:'בולצאנו',p:'עצירה בבולצאנו: מוזיאון אצי ורחוב הפורטיצ׳י, ואז לגארדה ושחייה בערב. ב-Aquardens יום שלישי הוא למבוגרים בלבד, אז לא היום.',s:['brunnen','otzi','portici','aurora']},
+{t:'אגם קרצה',p:'עיקוף קצר לאגם קרצה בבוקר, משם לגארדה, וטיילת לאציזה בשקיעה.',s:['brunnen','karersee','aurora','lazise']}]},
+{d:'25.8',w:'ד׳',r:'g',t:'יום פארקים',dr:'10–15 דקות',o:[
+{t:'גארדלנד',p:'יום מלא בגארדלנד. להגיע לפתיחה עם כרטיסים מראש.',s:['aurora','gardaland','aurora']},
+{t:'מים + אבירים',p:'קנבה אקווה-פארק ו/או מוביילנד, ובערב מופע Medieval Times (להזמין מקום). כולם באותו מתחם.',s:['aurora','caneva','movieland','medieval','aurora']}]},
+{d:'26.8',w:'ה׳',r:'g',t:'צפון האגם',dr:'כשעה לכל כיוון',o:[
+{t:'מונטה באלדו + חוף',p:'רכבל ממלצ׳זינה בבוקר לנוף על כל האגם, מעבורת ללימונה, ושחייה בחוף קולה.',s:['aurora','baldo','ferry','cola','aurora']},
+{t:'חבלים + ריבה',p:'פארק החבלים Busatte בטורבולה (או Elias ב-Dro), ואחר הצהריים טיילת ונמל בריבה דל גארדה.',s:['aurora','busatte','riva','aurora']}]},
+{d:'27.8',w:'ו׳',r:'g',t:'חבלים וטרמה',dr:'עד 50 דקות',o:[
+{t:'ג׳ונגל + אגם תרמי',p:'פארק החבלים Jungle Adventure מעל האגם בבוקר, ומ-15:00 בערך האגם התרמי של Villa dei Cedri.',s:['aurora','jungle','termale','aurora']},
+{t:'סירמיונה + Aquardens',p:'סירמיונה בבוקר לפני החום, ומ-15:00 כרטיס אחר הצהריים ב-Aquardens עד הערב.',s:['aurora','sirmione','aquardens','aurora']}]},
+{d:'28.8',w:'שבת',r:'v',t:'מעבר: גארדה ← מלפנסה',dr:'כ-2:15 שעות',o:[
+{t:'חוף בבוקר',p:'בוקר אחרון בחוף לה קוורצ׳ה בלאציזה, ואז נסיעה ישר למלון ליד השדה וארגון התיקים.',s:['aurora','quercia','hie']},
+{t:'מילאנו',p:'עצירה במרכז מילאנו (הדואומו והגלריה), ואז למלון. במרכז העיר יש ZTL, אז עדיף לחנות בחניון מחוץ למרכז.',s:['aurora','duomo','hie']}]},
+{d:'29.8',w:'א׳',r:'v',t:'טיסה הביתה',dr:'המראה 11:55 · נחיתה בתל אביב 16:40',o:[
+{t:'לשדה',p:'החזרת רכבים בטרמינל 1 עד 8:30 בערך. אל על ממליצה להגיע 3 שעות לפני הטיסה בגלל הבידוק.',s:['hie','mxp']}]}
+];
+const RAIN={e:['kronplatz','taufers','brunico','cron4','acquafun'],w:['otzi','portici','merano','qc','dolaondes','acquarena','novacella'],g:['aquardens','termale','medieval','verona'],v:['duomo']};
+const CHK=[
+['bags','להוסיף מזוודות לטיסות','כרטיסי Lite: 0 מזוודות לבטן. כל משפחה בהזמנה שלה. מראש באתר אל על זה זול יותר.','https://booking.elal.com/manage/login?lang=he','ניהול הזמנה באל על'],
+['car','רכבים: ונציה ← מלפנסה (one-way)','ראו את הטאב רכבים. לבדוק מושבי בוסטר לילדים מתחת ל-150 ס״מ.'],
+['braies','הזמנת חניה לבראייס','רק אם מגיעים בין 9:00 ל-16:00. ההזמנות נפתחות ביוני.','https://www.pragsparking.mts-online.com/en','pragsparking'],
+['trecime','כביש האגרה לטרה צ׳ימה','הזמנה מראש חובה, לפי מספר רכב. 40€ לרכב (2026).','https://pass.auronzo.info/Frontoffice','pass.auronzo.info'],
+['kron','Kronaction','כניסה רק בהזמנה מראש.'],
+['seceda','סצ׳דה (אם בוחרים בה)','ב-2026: חלונות זמן של 30 דקות, ו-5% הנחה בהזמנה מוקדמת.','https://www.seceda.it','seceda.it'],
+['plose','קארטים בפלוזה','לבדוק באביב באילו ימים יפעלו בקיץ 2027.','https://www.plose.org/en/summer-plose/opening-hours-prices.html','plose.org'],
+['raft','רפטינג באביזיו','להזמין מראש ולבדוק גיל מינימום לילדים בני 8.'],
+['otzi','מוזיאון אצי','בקיץ יש תורים, כדאי להזמין.'],
+['gl','כרטיסי גארדלנד','אונליין זול יותר. באוגוסט כדאי לשקול כרטיס דילוג על תורים.'],
+['mt','Medieval Times','להזמין מקום למופע הערב.'],
+['ins','ביטוח נסיעות לכל המשפחות','כולל כיסוי לפעילויות כמו רפטינג ואומגות.'],
+['ees','רישום ביומטרי בכניסה לאירופה (EES)','לפי אל על, המערכת פועלת בגבולות האיחוד מאז אוקטובר 2025. צפו לתור ארוך יותר בנחיתה.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=p=>p.cid?'https://maps.google.com/?cid='+p.cid:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+const loc=p=>p.ll||p.q;
+const route=ids=>{const L=ids.map(i=>loc(P[i]));const o=L[0],d=L[L.length-1],w=L.slice(1,-1);return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')};
+const $=i=>document.getElementById(i);
+const cost=p=>p.c==null?'':`<span class="cost c${p.c}">${CL[p.c]}</span>`;
+
+const ST=[['venicegreen',1,'v','ונציה','15–16.8'],['hochbrunn',4,'e','מזרח','16–20.8'],['brunnen',4,'w','מערב','20–24.8'],['aurora',4,'g','גארדה','24–28.8'],['hie',1,'v','מילאנו','28–29.8']];
+$('stays').innerHTML=ST.map(([id,n,r,l,d])=>`<a class="stay" href="${url(P[id])}" style="flex:${n} 1 0;background:${R[r][1]}"><b>${l}</b><span>${d} · ${n===1?'לילה':n+' לילות'}</span></a>`).join('');
+$('hotels').innerHTML=ST.map(([id,n,r,l,d],i)=>`<div class="hotel"><span class="n" style="background:${R[r][1]}">${i+1}</span><div><b>${esc(P[id].n)}</b><small>${l} · ${d} · ${n===1?'לילה אחד':n+' לילות'}</small></div><a class="btn" href="${url(P[id])}">במפה</a></div>`).join('');
+
+const dep=new Date(2027,7,15),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((dep-t0)/864e5);
+$('cd').textContent=left>0?`עוד ${left} ימים להמראה`:left===0?'טסים היום!':'בטיול!';
+
+const stop=i=>{const p=P[i];return `<li><a class="${p.m?'mine':''}" href="${url(p)}" title="${esc(p.h)}">${esc(p.n)}${cost(p)}</a></li>`};
+const optCost=o=>{const c=o.s.map(i=>P[i].c).filter(x=>x!=null);if(!c.length)return '';const m=Math.max(...c);return `<span class="note">רמת עלות: <span class="cost c${m}">${CL[m]}</span>${o.s.some(i=>P[i].k)?' · כולל אקשן לילדים':''}</span>`};
+$('jump').innerHTML=D.map((x,i)=>`<a href="#days" data-j="${i}" style="background:${R[x.r][1]}">${x.d}<br>${x.w}</a>`).join('');
+$('dayList').innerHTML=D.map((x,i)=>`<article class="day" id="d${i}" style="--c:${R[x.r][1]}"><div class="dh"><span class="dt">יום ${x.w} · ${x.d} · ${R[x.r][0]}</span><h3>${esc(x.t)}</h3></div><p class="drv">${esc(x.dr)}</p><div class="opts">${x.o.map((o,k)=>`<div class="opt"><h4>${x.o.length>1?`<i>${'AB'[k]}</i>`:''}${esc(o.t)}</h4><p>${esc(o.p)}</p><ul class="stops">${o.s.map(stop).join('')}</ul>${optCost(o)}<a class="btn" href="${route(o.s)}">מסלול במפות גוגל</a></div>`).join('')}</div></article>`).join('');
+$('jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('d'+a.dataset.j).scrollIntoView({behavior:'smooth'})});
+
+let fr='all',fRain=false,fKids=false,fFree=false;
+const card=id=>{const p=P[id];return `<div class="card pl" style="--c:${R[p.r][1]}"><h3>${esc(p.n)}</h3><div class="tags"><span class="pill" style="background:${R[p.r][1]}">${R[p.r][0]}</span><span class="pill" style="background:#5b6b7a">${esc(p.t)}</span>${p.k?'<span class="pill" style="background:#ef6a4c">אקשן לילדים</span>':''}${p.rain?'<span class="pill" style="background:#2f6fd6">מתאים לגשם</span>':''}${p.m?'<span class="pill" style="background:#8a6bd1">הצעה שלי</span>':''}</div>${p.c!=null?`<div>${cost(p)} ${p.cp?`<span class="note">${esc(p.cp)}</span>`:''}</div>`:''}<div>${esc(p.h)}</div><a class="btn" href="${url(p)}">פתיחה במפות גוגל</a></div>`};
+const drawP=()=>{const q=$('q').value.trim().toLowerCase();const ids=Object.keys(P).filter(i=>{const p=P[i];return (fr==='all'||p.r===fr)&&(!fRain||p.rain)&&(!fKids||p.k)&&(!fFree||(p.c!=null&&p.c<=1))&&(!q||(p.n+' '+p.h+' '+p.t).toLowerCase().includes(q))});ids.sort((a,b)=>(P[b].k||0)-(P[a].k||0));$('plist').innerHTML=ids.map(card).join('');$('cnt').textContent=ids.length+' מקומות · אטרקציות אקשן לילדים מופיעות ראשונות'};
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rain){fRain=!fRain;b.setAttribute('aria-pressed',fRain)}else if(b.dataset.kids){fKids=!fKids;b.setAttribute('aria-pressed',fKids)}else if(b.dataset.free){fFree=!fFree;b.setAttribute('aria-pressed',fFree)}else{fr=b.dataset.r;document.querySelectorAll('#flt button[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b))}drawP()});
+$('q').addEventListener('input',drawP);
+drawP();
+
+$('rainList').innerHTML=Object.entries(RAIN).map(([r,ids])=>`<div class="card" style="border-top:4px solid ${R[r][1]}"><h3>${R[r][0]}</h3><ul class="stops" style="margin-top:8px">${ids.map(stop).join('')}</ul><ul style="margin:10px 0 0;padding-inline-start:18px">${ids.map(i=>`<li><b>${esc(P[i].n)}:</b> ${esc(P[i].h)}</li>`).join('')}</ul></div>`).join('');
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('dolo-chk')||'{}')}catch(e){}
+$('chk').innerHTML=CHK.map(([id,t,s,u,ul])=>`<li><label><input type="checkbox" id="c-${id}" ${saved[id]?'checked':''}><div><b>${esc(t)}</b><span>${esc(s)}${u?` · <a href="${u}">${esc(ul)}</a>`:''}</span></div></label></li>`).join('');
+$('chk').addEventListener('change',e=>{const id=e.target.id.slice(2);saved[id]=e.target.checked;try{localStorage.setItem('dolo-chk',JSON.stringify(saved))}catch(err){}});
+
+const V=['overview','days','places','rain','cars','prep'];
+const show=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'overview';V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',()=>{show();window.scrollTo({top:document.querySelector('nav.tabs').offsetTop})});
+show();
+}
+</script>
+</body>
+</html>
